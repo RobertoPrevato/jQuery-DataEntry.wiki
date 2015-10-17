@@ -1,7 +1,10 @@
 The DataEntry widget requires an utility to implement client side localization, which is used to display proper error messages.
 
-Currently, the jQuery-DataEntry widget supports only this library:
+Currently, the jQuery-DataEntry widget supports these two libraries:
 * [I.js](https://github.com/RobertoPrevato/I.js)
+* [i18n-js](https://github.com/fnando/i18n-js)
+
+The first should be used only if advanced features like parsing of dates, support for currencies, etc., **are not needed** in other parts of the application. The second should be used if advanced localization features are required in other parts of the application.
 
 The DataEntry widget itself only requires support for scoped translations, and templates containing mustaches ({{ }}) (see example below).
 
@@ -32,3 +35,39 @@ _.extend(I.regional, {
 ```
 
 Please refer to the [live demo](http://ugrose.com/content/demos/jqdataentry/index.html) and to the source code, to see a working example using I.js.
+
+## Example with i18n-js
+This example shows how to implement localization using [i18n-js](https://github.com/fnando/i18n-js).
+First, load the i18n-js library, in the desired way, for example:
+```html
+  <script src="scripts/libs/i18n.js"></script>
+  <script>
+    I18n.defaultLocale = "en";
+    I18n.locale = "en";
+  </script>
+```
+
+Then, make sure that its **translations** object is extended with the required texts (and cultures):
+```js
+_.extend(I18n.translations, {
+  
+  "en": {
+    "voc": {
+      "Page": "Page",
+      "of": "of",
+      "Results": "Results",
+      "ResultsPerPage": "Results per page",
+      "Filters": "Filters",
+      "NextPage": "Next",
+      "PrevPage": "Previous",
+      "FirstPage": "First",
+      "LastPage": "Last",
+      "Refresh": "Refresh",
+      "NoResults": "There are no documents to display.",
+      "ErrorLoadingContents": "An error occurred while loading contents.",
+      "GoToDetailsLink": "Go to details",
+      "AdvancedFilters": "Advanced filters"
+    }
+  }
+});
+```
