@@ -22,6 +22,7 @@ To implement dynamic validation, define the validation as a function that return
 ```
 
 ### Defining a custom validation rule.
+To define a custom validation rule, the **$.Forms.Validation.Rules** object must be extended:
 ```js
   //custom rule definition: add a property to the $.Forms.Validation.Rules object
   $.Forms.Validation.Rules.myCustomRule = {
@@ -39,4 +40,13 @@ To implement dynamic validation, define the validation as a function that return
     }
 
   };
+```
+
+The custom validation rule can then be used inside validation schemas:
+```js
+  schema: {
+    property: {
+      validation: ["required"]
+    }
+  }
 ```
