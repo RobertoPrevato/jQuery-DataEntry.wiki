@@ -1,6 +1,7 @@
 * [Dynamic validation](https://github.com/RobertoPrevato/jQuery-DataEntry/wiki/Implementing-validation-rules#dynamic-validation)
 * [Defining custom validation rules](https://github.com/RobertoPrevato/jQuery-DataEntry/wiki/Implementing-validation-rules#defining-a-custom-validation-rule)
 * [Defining AJAX validation rules](https://github.com/RobertoPrevato/jQuery-DataEntry/wiki/Implementing-validation-rules#defining-ajax-validation-rules)
+* [Defining custom markers](https://github.com/RobertoPrevato/jQuery-DataEntry/wiki/Implementing-validation-rules#defining-custom-markers)
 
 ### Dynamic validation
 To implement dynamic validation, define the validation as a function that returns validation rules.
@@ -105,4 +106,30 @@ The custom validation rule can then be used inside validation schemas:
       validation: ["myAjaxRule"]
     }
   }
+```
+
+### Defining custom markers
+This example show how to define custom markers, to mark fields.
+```js
+  var MyCustomMarker = $.Forms.Marking.MyCustomMarker = function () {};
+
+  //implement the following functions: the first argument is always a jQuery element: the field to mark
+  _.extend(MyCustomMarker.prototype, {
+
+    markFieldNeutrum: function (f) {
+
+    },
+
+    markFieldValid: function (f) {
+
+    },
+
+    markFieldInvalid: function (f, options) {
+      //options.message is the error message
+    }
+
+  });
+
+  //set as marker type for the validator
+  $.Forms.Validation.Validator.prototype.markerType = MyCustomMarker;
 ```
