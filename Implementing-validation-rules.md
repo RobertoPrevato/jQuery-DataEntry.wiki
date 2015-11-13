@@ -1,6 +1,6 @@
 * [Dynamic validation](https://github.com/RobertoPrevato/jQuery-DataEntry/wiki/Implementing-validation-rules#dynamic-validation)
 * [Defining custom validation rules](https://github.com/RobertoPrevato/jQuery-DataEntry/wiki/Implementing-validation-rules#defining-a-custom-validation-rule)
-
+* [Defining AJAX validation rules](https://github.com/RobertoPrevato/jQuery-DataEntry/wiki/Implementing-validation-rules#defining-ajax-validation-rules)
 
 ### Dynamic validation
 To implement dynamic validation, define the validation as a function that returns validation rules.
@@ -51,6 +51,58 @@ The custom validation rule can then be used inside validation schemas:
   schema: {
     property: {
       validation: ["required"]
+    }
+  }
+```
+
+### Defining AJAX validation rules
+```js
+  //custom rule definition: add a property to the $.Forms.Validation.Rules object
+  $.Forms.Validation.Rules.myAjaxRule = {
+
+    deferred: true, //validation rule is deferred
+
+    fn: function (field, value, forced) {
+      var d = new $.Deferred();
+      $.ajax({
+        url: "Validation/MyValidationMethod",
+        type: "POST",
+        data: {
+          value: value
+        },
+        //to keep reference
+        context: this
+      }).done(function (data) {
+        //support the response to be a boolean
+        if (data === true)
+          return d.resolveWith(field, [{ field: field }]);
+        if (data === false)
+          data = { error: true };
+        data.field = field;
+        if (data.error) {
+          //define here the error message that you want to use
+          data.message = I.t("errors.invalidValue");
+          d.rejectWith(field, [data]);
+        } else {
+          d.resolveWith(field, [data]);
+        }
+      }).fail(function () {
+        //SERVER SIDE ERROR DURING VALIDATION: display an error message to let the user know that the validation failed because of a system error
+        //NB: the client side form could be right; but we cannot be sure of this, therefore we invalidate the field
+        d.reject({ error: true, message: I.t('errors.validationFailed') });
+      });
+      //return a promise object
+      return d.promise();
+    };
+
+  }
+```
+
+The custom validation rule can then be used inside validation schemas:
+```js
+  schema: {
+    property: {
+      validation: ["myAjaxRule"]
     }
   }
 ```
