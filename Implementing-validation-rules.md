@@ -1,3 +1,7 @@
+* [Dynamic validation(https://github.com/RobertoPrevato/jQuery-DataEntry/wiki/Implementing-validation-rules#dynamic-validation)
+* [Defining custom validation rules](https://github.com/RobertoPrevato/jQuery-DataEntry/wiki/Implementing-validation-rules#defining-a-custom-validation-rule)
+
+
 ### Dynamic validation
 To implement dynamic validation, define the validation as a function that returns validation rules.
 ```js
