@@ -61,7 +61,11 @@ class Form extends React.Component {
   }
 
   destroyDataEntry() {
-    this.dataentry.removeValidation().undelegateEvents();
+    var dataentry = this.dataentry;
+    dataentry.removeValidation().undelegateEvents();
+    dataentry.$el = null;
+    dataentry.context = null;
+    this.dataentry = null;
   }
 
 }
