@@ -110,7 +110,6 @@ class FormExample extends BaseForm {
     this.validate().done(function () {
       alert("The form is valid!");
     });
-    return false;
   }
 
   render() {
