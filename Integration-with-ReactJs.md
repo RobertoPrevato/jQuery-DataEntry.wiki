@@ -73,7 +73,6 @@ And then, this base Form class can be reused by other components that inherit fr
 ```jsx
 /**
  * Example of form with validation strategy implemented using jQuery-DataEntry
- *
  * - Roberto Prevato
  */
 import React from "react"
