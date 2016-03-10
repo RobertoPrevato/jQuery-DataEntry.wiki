@@ -66,7 +66,7 @@ The custom validation rule then can be used inside validation schemas:
     fn: function (field, value, forced) {
       return new Promise(function (resolve, reject) {
         
-        //for example, an ajax request performed using jQuery:
+        //for example, an ajax request created using jQuery:
         //
         $.ajax({
           url: "Validation/MyValidationMethod",
