@@ -30,7 +30,7 @@ To implement dynamic validation, define the validation as a function that return
 To define a custom validation rule, the **$.Forms.Validation.Rules** object must be extended:
 ```js
   //custom rule definition: add a property to the $.Forms.Validation.Rules object
-  $.Forms.Validation.Rules.myCustomRule = {
+  Forms.Validation.Rules.myCustomRule = {
 
     fn: function (field, value, forced) {
       if (!value) return true;//return true if the value is empty, because this validation rule is not checking if a required field is filled.
@@ -41,17 +41,17 @@ To define a custom validation rule, the **$.Forms.Validation.Rules** object must
         return true;
 
       //value is not valid
-      return $.Forms.Validation.GetError(I.t("errors.invalidValue"), arguments);
+      return Forms.Validation.GetError(I.t("errors.invalidValue"), arguments);
     }
 
   };
 ```
 
-The custom validation rule can then be used inside validation schemas:
+The custom validation rule then can be used inside validation schemas:
 ```js
   schema: {
     property: {
-      validation: ["required"]
+      validation: ["myCustomRule"]
     }
   }
 ```
@@ -59,43 +59,40 @@ The custom validation rule can then be used inside validation schemas:
 ### Defining AJAX validation rules
 ```js
   //custom rule definition: add a property to the $.Forms.Validation.Rules object
-  $.Forms.Validation.Rules.myAjaxRule = {
+  Forms.Validation.Rules.myAjaxRule = {
 
     deferred: true, //validation rule is deferred
 
     fn: function (field, value, forced) {
-      var d = new $.Deferred();
-      $.ajax({
-        url: "Validation/MyValidationMethod",
-        type: "POST",
-        data: {
-          value: value
-        },
-        //to keep reference
-        context: this
-      }).done(function (data) {
-        //support the response to be a boolean
-        if (data === true)
-          return d.resolveWith(field, [{ field: field }]);
-        if (data === false)
-          data = { error: true };
-        data.field = field;
-        if (data.error) {
-          //define here the error message that you want to use
-          data.message = I.t("errors.invalidValue");
-          d.rejectWith(field, [data]);
-        } else {
-          d.resolveWith(field, [data]);
-        }
-      }).fail(function () {
-        //SERVER SIDE ERROR DURING VALIDATION: display an error message to let the user know that the validation failed because of a system error
-        //NB: the client side form could be right; but we cannot be sure of this, therefore we invalidate the field
-        d.reject({ error: true, message: I.t('errors.validationFailed') });
+      return new Promise(function (resolve, reject) {
+        
+        //for example, an ajax request performed using jQuery:
+        //
+        $.ajax({
+          url: "Validation/MyValidationMethod",
+          type: "POST",
+          data: {
+            value: value
+          },
+          //to keep reference
+          context: this
+        }).done(function (data) {
+          //support the response to be a boolean
+          if (data === true)
+            return d.resolveWith(field, [{ field: field }]);
+          if (data === false)
+            data = { error: true };
+          data.field = field;
+          if (data.error) {
+            //define here the error message that you want to use
+            data.message = I.t("errors.invalidValue");
+            reject.call(field, [data]);
+          } else {
+            resolve.call(field, [data]);
+          }
+        });
       });
-      //return a promise object
-      return d.promise();
     };
-
   }
 ```
 
@@ -106,30 +103,4 @@ The custom validation rule can then be used inside validation schemas:
       validation: ["myAjaxRule"]
     }
   }
-```
-
-### Defining custom markers
-This example show how to define custom markers, to mark fields.
-```js
-  var MyCustomMarker = $.Forms.Marking.MyCustomMarker = function () {};
-
-  //implement the following functions: the first argument is always a jQuery element: the field to mark
-  _.extend(MyCustomMarker.prototype, {
-
-    markFieldNeutrum: function (f) {
-
-    },
-
-    markFieldValid: function (f) {
-
-    },
-
-    markFieldInvalid: function (f, options) {
-      //options.message is the error message
-    }
-
-  });
-
-  //set as marker type for the validator
-  $.Forms.Validation.Validator.prototype.markerType = MyCustomMarker;
 ```
