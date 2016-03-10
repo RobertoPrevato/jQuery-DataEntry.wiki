@@ -27,7 +27,7 @@ To implement dynamic validation, define the validation as a function that return
 ```
 
 ### Defining a custom validation rule.
-To define a custom validation rule, the **$.Forms.Validation.Rules** object must be extended:
+To define a custom validation rule, the **Forms.Validation.Rules** object must be extended:
 ```js
   //custom rule definition: add a property to the $.Forms.Validation.Rules object
   Forms.Validation.Rules.myCustomRule = {
