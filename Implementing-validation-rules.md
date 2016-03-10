@@ -73,22 +73,20 @@ The custom validation rule then can be used inside validation schemas:
           type: "POST",
           data: {
             value: value
-          },
-          //to keep reference
-          context: this
+          }
         }).done(function (data) {
           //support the response to be a boolean
           if (data === true)
-            return d.resolveWith(field, [{ field: field }]);
+            return resolve({ field: field });
           if (data === false)
             data = { error: true };
           data.field = field;
           if (data.error) {
             //define here the error message that you want to use
-            data.message = I.t("errors.invalidValue");
-            reject.call(field, [data]);
+            data.message = data.message || I.t("errors.invalidValue");
+            reject(data);
           } else {
-            resolve.call(field, [data]);
+            resolve(data);
           }
         });
       });
